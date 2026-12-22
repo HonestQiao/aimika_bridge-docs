@@ -2,7 +2,7 @@
 
 > 让AI米卡成为AI时代第一快全功能的小小开发板
 
-Skill 让智能体加载后就能独立完成"读传感器 → 上屏 → 回报"，无需用户逐步指导——这是 AI 米卡的完整闭环。
+Skill 让智能体加载后自动准备环境、覆盖与 MCP 对等的 38 项板子能力（核心默认动作是读温度、湿度、亮度并中文三行显示到 OLED），无需用户逐步指导——这是 AI 米卡的完整闭环。
 
 ## Skill 与 MCP 的关系
 
@@ -24,7 +24,7 @@ Skill 让智能体加载后就能独立完成"读传感器 → 上屏 → 回报
 
 ## Skill 的能力
 
-与 18 篇的 38 个 MCP 工具一一对应，Skill 全部开放，并规定核心默认动作与回报格式。用户按左列说人话即可，右列是幕后的开发者参考：
+与 18 篇的 38 个 MCP 工具一一对应，Skill 全部开放，并规定核心默认动作与回报格式。用户按左列说人话即可，右列既是 MCP 工具名，也是无 MCP 时 `board_cli.py` 的直接参数：
 
 | 能替你做的事（直接说需求即可） | 幕后用哪些 MCP 能力 |
 | --- | --- |
@@ -65,13 +65,21 @@ Skill 让智能体加载后就能独立完成"读传感器 → 上屏 → 回报
 
 ## 串口与自动选择
 
-Skill 本身只是一份指令，不占串口；真正占用串口的是 MCP 服务器进程（首次调用后常驻，客户端退出时释放）和 CLI 脚本（短连接，用完即释放）。所以 Skill 与 MCP 不是二选一，而是 Skill 指导智能体优先用 MCP：先尝试 MCP，可用就全程走 MCP；若未配置、未信任或连接失败，自动回退到 CLI；若提示串口被占用，说明另有程序占着板子，提示关闭后再试，不反复重试，也不在同一任务里混用两条路径。
+Skill 本身只是一份指令，不占串口；真正占用串口的是 MCP 服务器进程（首次调用后常驻，客户端退出时释放）和 CLI 脚本（短连接，用完即释放）。两条路径的 38 项能力完全对等，可随时停用 MCP 而不影响 Skill 运行。
 
-CLI 回退示例（无 MCP 客户端时）：
+每次操作前先探测一次（只读，不碰板子）：
 
 ```bash
-aimika_bridge sensors
-aimika_bridge oled text "温度 25.0C"
+python skill/scripts/board_cli.py --probe
+```
+
+返回 `recommendation`：`mcp` → 用 MCP 工具；`mcp_or_busy`（串口已被独占）→ 优先调 MCP，若 MCP 不可用则提示用户关闭占口程序，不要启动 CLI；`cli`（MCP 未运行且串口空闲）→ 直接走 CLI 短连接。同一任务内不混用两条路径。
+
+无 MCP 时，用 `skill/scripts/board_cli.py` 调用与 18 篇同名的任意工具，参数与返回 JSON 完全一致：
+
+```bash
+python skill/scripts/board_cli.py show_env_panel
+python skill/scripts/board_cli.py oled_text --args '{"text":"你好"}'
 ```
 
 ## 验证标准
