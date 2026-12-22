@@ -19,12 +19,17 @@ def main() -> None:
     args = p.parse_args()
 
     with Aimika_bridge(args.port, simulate=args.sim).connect() as b:
-        # Skill 的核心动作：读温湿度 → 上屏 → 回报
-        # 与 MCP 工具 show_temperature_humidity 同一套逻辑
+        # Skill 的核心动作：读温度、湿度、亮度 → 中文上屏 → 回报
+        # 与 MCP 工具 show_env_panel 同一套逻辑
         t, h = b.sht40.read()
-        b.oled.clear().text(f"Temp: {t:.1f} C", 0, 8, 16) \
-         .text(f"Humi: {h:.0f} %", 0, 36, 16).show()
-        print(f"温度 {t:.1f} °C / 湿度 {h:.0f} %RH，已显示到 OLED")
+        try:
+            light = b.light.read()
+            b.oled.clear().text(f"温度 {t:.1f} C", 0, 2, 16) \
+                          .text(f"湿度 {h:.0f} %", 0, 22, 16) \
+                          .text(f"亮度 {light['data0']}", 0, 42, 16).show()
+        finally:
+            b.light.close()
+        print(f"温度 {t:.1f} C / 湿度 {h:.0f} % / 亮度 {light['data0']}，已中文显示到 OLED")
 
 if __name__ == "__main__":
     main()

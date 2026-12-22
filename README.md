@@ -31,7 +31,7 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 | 15 | [EEPROM 读写](15-eeprom.md) | 掉电保持存储 | `code/15_eeprom.py` |
 | 16 | [红外遥控接收](16-ir.md) | NEC 解码、两类遥控器 | `code/16_ir.py` |
 | 17 | [旋转编码器](17-encoder.md) | J6 模式、ENC 命令、双串口 | `code/17_encoder.py` |
-| 18 | [MCP 服务器](18-mcp.md) | 13 个工具、客户端配置 | `code/18_mcp_config.json` |
+| 18 | [MCP 服务器](18-mcp.md) | 38 个工具、客户端配置 | `code/18_mcp_config.json` |
 | 19 | [Skill](19-skill.md) | 智能体闭环、传感器上屏 | `code/19_skill_snippet.py` |
 
 ## 通用约定

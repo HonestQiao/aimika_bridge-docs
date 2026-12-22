@@ -23,6 +23,10 @@ def main() -> None:
         light = b.light.read()
         print("光照/接近（原始计数）:", light)
         print("比亮暗看 data0 即可")
+        # 顺带上屏
+        b.oled.clear().text(f"TCN75 {b.tcn75.read():.1f}C", 0, 8, 16) \
+         .text(f"LIGHT {light['data0']}", 0, 36, 16).show()
+        print("已显示到 OLED")
         b.light.close()  # 关掉接近检测的红外脉冲
 
 if __name__ == "__main__":

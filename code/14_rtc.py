@@ -19,7 +19,11 @@ def main() -> None:
     args = p.parse_args()
 
     with Aimika_bridge(args.port, simulate=args.sim).connect() as b:
-        print("当前时间:", b.rtc.now())
+        now = b.rtc.now()
+        print("当前时间:", now)
+        # 顺带上屏
+        b.oled.clear().text(now.strftime("%H:%M:%S"), 20, 24, 24).show()
+        print("已显示到 OLED")
         # 按电脑时间对时（首次使用建议执行一次）
         # print("对时结果:", b.rtc.set())
 

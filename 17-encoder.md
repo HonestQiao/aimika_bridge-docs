@@ -61,7 +61,7 @@ aimika_bridge raw ENC       # OK ENC <n>，读累计步数
 aimika_bridge raw ENC R     # 读并清零，n 是清零前的值
 ```
 
-配套代码：`code/17_encoder.py`（演示如何用 `b.board.command("ENC")` 调用）。
+配套代码：`code/17_encoder.py`（演示如何用 `b.board.command("ENC")` 调用，并把步数显示到 OLED）。
 
 正负对应两个旋转方向。方向取决于实际接线，可先 `ENC R` 清零，再手动转一格观察符号来标定。
 

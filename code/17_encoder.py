@@ -22,8 +22,13 @@ def main() -> None:
         # 编码器仅在 J6 模式可用：
         #   SW2 拨下位 → 按住 RA7 开机 → 显式 --port /dev/cu.SLAB_USBtoUART
         # SDK 未封装编码器读数，用 raw 命令：ENC 读累计步数，ENC R 读并清零
-        print("ENC:", b.board.command("ENC"))
+        line = b.board.command("ENC")
+        print("ENC:", line)
         print("先 ENC R 清零，再转一格看符号即可标定方向")
+        # 顺带上屏（J6 模式真板）：显示累计步数
+        steps = int(line.split()[-1])
+        b.oled.clear().text(f"ENC {steps}", 0, 24, 16).show()
+        print("已显示到 OLED")
 
 if __name__ == "__main__":
     main()

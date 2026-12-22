@@ -8,11 +8,11 @@
   2. 没有视频时：用内置的程序化剪影动画（旋转的苹果），离线可复现。
 
 用法：
-    python3 examples/bad_apple.py --sim                       # 模拟器，把首帧存成 PNG 预览
-    python3 examples/bad_apple.py --sim --preview             # 模拟器，导出若干帧为 GIF 预览
-    python3 examples/bad_apple.py --video badapple.mp4        # 真板，默认 460800 高速播放
-    python3 examples/bad_apple.py                             # 真板，内置动画
-    python3 examples/bad_apple.py --baud 115200               # 想用默认波特率时显式指定
+    python3 code/09_oled_badapple.py --sim                       # 模拟器，把首帧存成 PNG 预览
+    python3 code/09_oled_badapple.py --sim --preview             # 模拟器，导出若干帧为 GIF 预览
+    python3 code/09_oled_badapple.py --video badapple.mp4        # 真板，默认 460800 高速播放
+    python3 code/09_oled_badapple.py                             # 真板，内置动画
+    python3 code/09_oled_badapple.py --baud 115200               # 想用默认波特率时显式指定
 
 说明：
     - 真板播放走 aimika_bridge.playback 的独立高速通道，默认 460800（约 14fps）。

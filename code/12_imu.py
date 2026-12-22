@@ -23,6 +23,12 @@ def main() -> None:
         print("加速度(g):", d["accel"])
         print("陀螺(°/s):", d["gyro"])
         print("静置时若陀螺不为 0，可调用 b.imu.calibrate() 校零")
+        # 顺带上屏
+        a = d["accel"]
+        b.oled.clear().text(f"X {a['x']:.2f}", 0, 6, 16) \
+         .text(f"Y {a['y']:.2f}", 0, 24, 16) \
+         .text(f"Z {a['z']:.2f}", 0, 42, 16).show()
+        print("已显示到 OLED")
 
 if __name__ == "__main__":
     main()

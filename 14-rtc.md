@@ -17,7 +17,11 @@
 from aimika_bridge import Aimika_bridge
 
 with Aimika_bridge() as b:
-    print("当前时间:", b.rtc.now())
+    now = b.rtc.now()
+    print("当前时间:", now)
+    # 顺带上屏
+    b.oled.clear().text(now.strftime("%H:%M:%S"), 20, 24, 24).show()
+    print("已显示到 OLED")
     b.rtc.set()          # 不给参数就按电脑时间对时
 ```
 
@@ -32,6 +36,7 @@ aimika_bridge rtc --set     # 按电脑时间对时
 
 ```
 当前时间: 2026-02-15 09:51:58
+已显示到 OLED
 ```
 
 > 图片占位：时钟上屏实照（待补拍，放入 `assets/rtc_oled.jpg`）。

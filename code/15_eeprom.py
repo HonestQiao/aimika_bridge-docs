@@ -25,6 +25,9 @@ def main() -> None:
         print("写入:", data)
         print("读回:", back)
         print("一致:", back == data)
+        # 顺带上屏
+        b.oled.clear().text(f"EEPROM {'OK' if back == data else 'FAIL'}", 0, 24, 16).show()
+        print("已显示到 OLED")
 
 if __name__ == "__main__":
     main()

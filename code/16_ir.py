@@ -23,6 +23,15 @@ def main() -> None:
         frame = b.ir.wait(timeout=5.0)
         print("收到 (地址, 命令):", frame)
         print("采集 1 秒:", b.ir.capture(seconds=1.0))
+        # 顺带上屏：最后一次按键的地址/命令
+        last = b.ir.capture(seconds=1.0)
+        if last:
+            addr, cmd, _ = last[-1]
+            b.oled.clear().text(f"ADDR {addr:04X}", 0, 12, 16) \
+             .text(f"CMD {cmd:02X}", 0, 40, 16).show()
+        else:
+            b.oled.clear().text("IR: no key", 0, 24, 16).show()
+        print("已显示到 OLED")
 
 if __name__ == "__main__":
     main()

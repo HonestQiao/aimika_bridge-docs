@@ -20,6 +20,10 @@ with Aimika_bridge() as b:
     print(f"板温：{b.tcn75.read():.1f} °C")
     light = b.light.read()
     print("光照/接近（原始计数）:", light)
+    # 顺带上屏
+    b.oled.clear().text(f"TCN75 {b.tcn75.read():.1f}C", 0, 8, 16) \
+     .text(f"LIGHT {light['data0']}", 0, 36, 16).show()
+    print("已显示到 OLED")
     b.light.close()      # 关掉接近检测的红外脉冲
 ```
 
@@ -31,6 +35,7 @@ with Aimika_bridge() as b:
 板温：18.0 °C
 光照/接近（原始计数）: {'data0': 4, 'data1': 0, 'prox': 1}
 比亮暗看 data0 即可
+已显示到 OLED
 ```
 
 ## 关于原始计数
@@ -45,7 +50,7 @@ with Aimika_bridge() as b:
 
 厂家没有给"计数 → 勒克斯"的换算，所以 SDK 只给原始值。比较亮暗用 `data0` 就够。接近检测的红外 LED 会打脉冲，不用时调 `b.light.close()` 关掉。
 
-> 图片占位：光照读数上屏实照（待补拍，放入 `assets/light_oled.jpg`）。
+> 图片占位：板温与光照读数上屏实照（待补拍，放入 `assets/light_oled.jpg`）。
 
 ## 常见问题
 

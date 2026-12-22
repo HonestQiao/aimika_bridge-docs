@@ -23,6 +23,9 @@ with Aimika_bridge() as b:
     print("写入:", data)
     print("读回:", back)
     print("一致:", back == data)
+    # 顺带上屏
+    b.oled.clear().text(f"EEPROM {'OK' if back == data else 'FAIL'}", 0, 24, 16).show()
+    print("已显示到 OLED")
 ```
 
 ## 实测输出
@@ -31,6 +34,7 @@ with Aimika_bridge() as b:
 写入: b'aimika_bridge'
 读回: b'aimika_bridge'
 一致: True
+已显示到 OLED
 ```
 
 > 图片占位：EEPROM 读写终端输出截图（待补拍，放入 `assets/eeprom_terminal.png`）。

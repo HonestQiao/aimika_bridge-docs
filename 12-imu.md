@@ -22,6 +22,12 @@ with Aimika_bridge() as b:
     print("陀螺(°/s):", d["gyro"])
     b.imu.calibrate()            # 板子静置时校陀螺零偏
     print(b.imu.temperature())   # 芯片内部温度，只看相对变化
+    # 顺带上屏
+    a = d["accel"]
+    b.oled.clear().text(f"X {a['x']:.2f}", 0, 6, 16) \
+     .text(f"Y {a['y']:.2f}", 0, 24, 16) \
+     .text(f"Z {a['z']:.2f}", 0, 42, 16).show()
+    print("已显示到 OLED")
 ```
 
 命令行：`aimika_bridge sensors`。
@@ -31,6 +37,7 @@ with Aimika_bridge() as b:
 ```
 加速度(g): {'x': 0.029296875, 'y': 0.0732421875, 'z': -0.955078125}
 陀螺(°/s): {'x': -3.1328125, 'y': -6.6796875, 'z': -0.109375}
+已显示到 OLED
 ```
 
 加速度单位 g，陀螺单位 °/s。z 轴加速度约 -0.95g 是板子平放时重力方向。

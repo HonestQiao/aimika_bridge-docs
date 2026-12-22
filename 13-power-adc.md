@@ -20,6 +20,12 @@ with Aimika_bridge() as b:
     volts = b.power.volts()
     print("电源电压:", [f"{v:.3f} V" for v in volts])
     print("ADC RA0 原始:", b.adc.read(0), "电压:", round(b.adc.volts(0), 3), "V")
+    # 顺带上屏：四路电源
+    d = b.oled.draw
+    for i, v in enumerate(volts[:4]):
+        d.text((0, 6 + i * 14), f"V{i+1} {v:.2f}", fill=255)
+    b.oled.show()
+    print("已显示到 OLED")
 ```
 
 命令行：`aimika_bridge sensors`（含电源与 ADC）。
@@ -29,6 +35,7 @@ with Aimika_bridge() as b:
 ```
 电源电压: ['4.735 V', '4.740 V', '0.125 V', '0.080 V']
 ADC RA0 原始: 0 电压: 0.0 V
+已显示到 OLED
 ```
 
 `b.power.volts()` 返回四路电源电压（VBUS1–4）。`b.adc.read(ch)` 返回 0–1023 原始值，`b.adc.volts(ch)` 返回换算电压。

@@ -22,6 +22,12 @@ def main() -> None:
         volts = b.power.volts()
         print("电源电压:", [f"{v:.3f} V" for v in volts])
         print("ADC RA0 原始:", b.adc.read(0), "电压:", round(b.adc.volts(0), 3), "V")
+        # 顺带上屏：四路电源
+        d = b.oled.draw
+        for i, v in enumerate(volts[:4]):
+            d.text((0, 6 + i * 14), f"V{i+1} {v:.2f}", fill=255)
+        b.oled.show()
+        print("已显示到 OLED")
 
 if __name__ == "__main__":
     main()
