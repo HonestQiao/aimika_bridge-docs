@@ -58,7 +58,7 @@ with Aimika_bridge() as b:
 | 环境变量 | `AIMIKA_BRIDGE_PORT=/dev/cu.SLAB_USBtoUART` | 不改代码时指定 |
 | 自动发现 | `Aimika_bridge()` | 按 VID:PID `04D8:00DD` 找板载 MCP2221，默认模式直接用 |
 
-**默认读取什么串口**：什么都不传时，SDK 扫描所有串口找 VID:PID `04D8:00DD` 的设备——正是板载 MCP2221，对应默认 USB 模式。找到一块直接用；找到多块会报错要求显式指定；一块都没有提示检查 USB 线和电源。
+**默认读取什么串口**：什么都不传时，SDK 扫描所有串口找 VID:PID `04D8:00DD` 的设备——正是板载 MCP2221，对应默认 USB 模式。找到一块直接用；找到多块会报错要求显式指定；一块都没有提示检查 USB 线和电源，还要确认 **SW2 拨在上位 `UART`**——拨到下位时 Type-C 串口不通，自动发现找不到板子。
 
 可用 `Aimika_bridge.ports()` 列出所有串口及识别结果。端口名因机而异：macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`。
 
@@ -117,7 +117,7 @@ b = Aimika_bridge(simulate=True).connect()
 | 现象 | 处理 |
 | --- | --- |
 | 连接失败 | 检查供电、线、串口是否被占用 |
-| 找不到串口 | 默认只认 MCP2221；其他 USB2TTL 需显式 `--port` |
+| 找不到串口 | 确认 **SW2 拨上位**；默认只认 MCP2221；其他 USB2TTL 需显式 `--port` |
 | J6 模式不回话 | J6 口必须显式指定串口，不能用自动发现 |
 | 波特率异常 | SDK 握手时会自动遍历波特率找到固件实际使用的那档 |
 

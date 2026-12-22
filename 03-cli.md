@@ -41,12 +41,26 @@ aimika_bridge --version
 
 | 选项 | 作用 |
 | --- | --- |
-| `--port PORT` | 指定串口；默认模式下可省略（自动发现 MCP2221） |
-| `--baud BAUD` | 波特率，默认 115200 |
+| `-h`, `--help` | 显示帮助并退出（见下方"随时查帮助"） |
+| `--version` | 显示版本号，如 `aimika_bridge 1.0.0` |
+| `--port PORT` | 指定串口；默认模式下可省略（自动发现 MCP2221），也可用环境变量 `AIMIKA_BRIDGE_PORT` |
+| `--baud BAUD` | 波特率，默认 115200；动画可试 460800 |
 | `--sim` | 不接板子，用模拟器 |
-| `--json` | 输出 JSON |
+| `--json` | 输出 JSON，方便脚本与 AI 解析 |
 
-端口名因机而异：macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`。
+端口名因机而异：macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`。这些全局选项放在子命令前后都行。
+
+### 随时查帮助：-h
+
+记不住参数不必翻文档，任何一层加 `-h`（或 `--help`）就能看到内置说明：
+
+```bash
+aimika_bridge -h          # 顶层：列出所有命令和全局选项
+aimika_bridge oled -h     # 看 oled 的全部参数
+aimika_bridge play -h     # 看 play 的全部参数
+```
+
+每个子命令都有自己的 `-h`，输出里含该命令的用法、每个参数的含义和默认值——这是最权威、不会过时的参数来源。
 
 ## doctor 自检
 
@@ -92,6 +106,43 @@ aimika_bridge doctor
 | `rtc` / `rtc --set` | 板上时钟 / 按电脑时间对时 |
 | `raw HELLO` | 直接发固件命令 |
 
+## 参数逐条说明
+
+先把参数分成三类，看表就不慌：
+
+- **位置参数**：紧跟命令、不带横杠，如 `oled text 你好` 里的 `text` 和 `你好`。方括号 `[...]` 表示可省略。
+- **可选参数**：带横杠，如 `--size 24`、`--timeout 5`；`--dev speaker|buzzer` 表示从这里选一个。
+- **全局参数**：上面表格里的 `--port / --baud / --sim / --json`，每条命令都能用，放命令前后都行。
+
+不带参数直接敲命令（如 `aimika_bridge led`、`aimika_bridge oled`）会打印该命令的用法提示，不会误操作。
+
+### 各命令参数
+
+| 命令 | 位置参数 | 可选参数（默认值） |
+| --- | --- | --- |
+| `doctor` | 无 | `-n 次数`（30）：延迟测几次 |
+| `info` | 无 | 无 |
+| `ping` | 无 | `-n 次数`（50）：往返测几次 |
+| `led` | `on\|off\|blink\|<0-100>`：动作；`blink` 后可跟周期毫秒 | 无（周期默认 1000 ms） |
+| `oled` | `text 文字` / `image 图片` / `clear` / `fill` / `contrast [值]` / `invert [off]` / `on` / `off` | `--x N`（0）`--y N`（0）坐标；`--size N`（16）字高像素；`--width/--height N` 图片缩放；`--no-dither` 图片不抖动；`--snapshot 文件.png` 存预览图 |
+| `beep` | `[Hz] [ms]`：频率、时长 | `--dev speaker\|buzzer`（speaker）选器件；`--wait` 等响完再退出 |
+| `play` | `曲目`：歌名 / RTTTL 文本 / `.rtttl` 文件（必填） | `--dev speaker\|buzzer`（speaker）；`--wait` 等放完；`--key N`（0）整体移调半音数 |
+| `songs` | 无 | 无 |
+| `keys` | `[名字]`：`wait` 时等待指定键，不写等任意键 | `--timeout 秒`（不限时）；`--release` 等松开而非等按下 |
+| `motor` | `[毫秒]`（1000）：震动时长，`0` = 停 | 无 |
+| `ir` | 无 | `--timeout 秒`（5）：采集时长 |
+| `raw` | `固件命令...`（必填，可多词）：如 `raw HELLO` | `--timeout 秒`（固件默认）：等应答超时 |
+| `sensors` | 无 | `-n/--imu 次数`（10）：加速度平均几次 |
+| `light` | 无 | `--off` 关测量；`--keep-on` 读完不关（默认读完就关，免得红外 LED 一直亮） |
+| `rtc` | 无 | `--set` 按电脑时间对时（不写则只读） |
+
+几点容易踩的坑：
+
+- `play` 的曲目是**必填**位置参数，不写会报错；`beep` 的两个位置参数都可省略，时长默认 200 ms，频率默认扬声器 2000 Hz、蜂鸣器 1000 Hz。
+- `beep` 默认走扬声器、`play` 默认也走扬声器；想用蜂鸣器都要显式写 `--dev buzzer`。
+- `led` 的 `<0-100>` 是亮度百分比，`blink` 后面的数字才是周期毫秒——两者别混。
+- `raw` 是给高级用户的"直通口"，直接把后面的词拼成一条固件命令发出去，普通功能用上面的专用命令即可。
+
 ## 三个例子
 
 ```bash
@@ -112,7 +163,7 @@ aimika_bridge --json sensors                                  # 一次读全部�
 | 现象 | 处理 |
 | --- | --- |
 | doctor 报"固件版本太旧" | 板子不是本项目固件，按 02 重烧 |
-| 找不到串口 | 检查 Type-C 供电与线；自动发现只认板载 MCP2221 |
+| 找不到串口 | 检查 Type-C 供电与线、**SW2 是否拨上位 `UART`**；自动发现只认板载 MCP2221 |
 | 提示串口被占用 | 关掉长稳测试、串口助手、MPLAB 串口窗口等 |
 | 连了多块板子 | 用 `--port` 显式指定 |
 
