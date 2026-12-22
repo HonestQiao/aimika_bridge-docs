@@ -73,16 +73,18 @@ aimika_bridge doctor
 ```
 [OK] Python：3.14.6
 [OK] pyserial：3.5
-[OK] Pillow：12.0.0
+[OK] Pillow：13.0.0
 [OK] 字体：Hiragino Sans GB 16px（中文）
 [OK] 串口：找到 AI 米卡（MCP2221，VID:PID=04D8:00DD）
+[OK] 连接：/dev/cu.usbmodem14201，找到时波特率 115200
 [OK] 固件：aimika_bridge v1.0.0，协议 1
-[OK] 延迟：往返中位 3.08 ms
-[OK] 复位记录：BOR；第 2 次启动
+[OK] I2C 器件：9 个：10,38,3C,44,49,50,57,6B,6F
+[OK] 延迟：往返中位 2.84 ms（最大 3.04）
+[OK] 复位记录：POR BOR；第 1 次启动
 结论：一切正常
 ```
 
-> 图片占位：doctor 终端输出截图（待补拍，放入 `assets/cli_doctor.png`）。
+![图 03-01 doctor 自检终端输出](assets/03-01_cli_doctor.png)
 
 ## 命令速查
 

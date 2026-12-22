@@ -17,7 +17,7 @@ aimika_bridge 把一块 AI 米卡开发板变成"能被 Python、命令行和 AI
 | 硬件 | AI 米卡开发板、Type-C 线、电脑 | MPLAB SNAP（烧录）、J6 用 USB2TTL（编码器） |
 | 软件 | Python ≥ 3.9 | 模拟器模式无需任何硬件 |
 
-> 图片占位：系统全貌图（待补拍，放入 `assets/board_overview.jpg`）。
+![图 01-01 系统全貌：AI 米卡、Type-C 串口与开机状态屏](assets/01-01_board_overview.jpg)
 
 ## 阅读路径
 
@@ -35,6 +35,8 @@ aimika_bridge 把一块 AI 米卡开发板变成"能被 Python、命令行和 AI
 1. **SW2 拨位前提**：上电前把 SW2 拨到**上位（`UART` 一侧）**，Type-C 板载串口才通。拨到下位（`ENC`）时 RB6/RB7 让给编码器，Type-C 串口不通——这不是固件问题。只有玩编码器时才拨下位并按住 RA7 开机走 J6 口（见 17 篇）。
 2. **默认串口**：除编码器外，所有功能都走板载 MCP2221（USB 模式），不写 `--port` 即可。
 3. **无板子也能玩**：所有示例都支持 `--sim`，先仿真再上真板。
+
+![图 01-02 SW2 拨上位 UART 特写（拨片朝上，对应「串行口」）](assets/01-02_sw2_uart.jpg)
 
 ## 资源
 

@@ -22,7 +22,7 @@
 
 ICSP 接口 **J4↔J5 1–5 顺序直连**（一一对应，不交叉）。
 
-> 图片占位：SNAP 接线实照（待补拍，放入 `assets/snap_wiring.jpg`）。
+![图 02-01 SNAP 接线实照（J4↔J5 1–5 顺序直连）](assets/02-01_snap_wiring.jpg)
 
 ## 烧录四步
 
@@ -59,7 +59,7 @@ ENC  OFF
 
 **关于引脚复用**：RB6/RB7 一对引脚同时是 ICSP 烧录口（PGD/PGC）、默认串口和编码器，三者共用（经 100Ω 电阻）。烧录时由 SNAP 接管；实测串口程序打开、甚至在播放视频时烧录也能正常完成。SW2 拨位只决定运行时用串口还是编码器，不影响烧录。
 
-> 图片占位：USB 模式状态屏实照（待补拍，放入 `assets/oled_status_usb.jpg`）。
+![图 02-02 USB 模式开机状态屏（5 行英文）](assets/02-02_oled_status_usb.jpg)
 
 ## 常见问题
 
