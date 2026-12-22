@@ -1,0 +1,11 @@
+{
+  "_说明": "第 18 篇 MCP 服务器的客户端配置示例。把 mcpServers 段合并进你的 MCP 客户端配置；先按 03 篇安装 SDK 并激活虚拟环境，再装 pip install -e \".[mcp]\"，然后用 which aimika_bridge-mcp（macOS/Linux）或 (Get-Command aimika_bridge-mcp).Source（Windows PowerShell）取得本机绝对路径填入 command。Windows 路径在 JSON 中要把反斜杠写成 \\\\（或用正斜杠 /）。无板子演示时在 env 里加 AIMIKA_BRIDGE_SIM=1。",
+  "mcpServers": {
+    "aimika_bridge": {
+      "command": "/你的路径/aimika_bridge-sdk/.venv/bin/aimika_bridge-mcp"
+    }
+  },
+  "_Windows示例": {
+    "command": "C:\\Users\\你的用户名\\aimika_bridge-sdk\\.venv\\Scripts\\aimika_bridge-mcp.exe"
+  }
+}

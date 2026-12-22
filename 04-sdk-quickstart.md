@@ -1,0 +1,126 @@
+# 04 Python SDK 快速上手
+
+> 让AI米卡成为AI时代第一快全功能的小小开发板
+
+从 `import` 到第一个动作，讲清串口怎么选、门面 API 长什么样。
+
+## 安装
+
+SDK 以源码方式安装，GitHub 与 Gitee 均可，任选其一（国内推荐 Gitee）。依赖只有 `pyserial` 和 `Pillow`。
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
+# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
+cd aimika_bridge-sdk
+python3 -m venv .venv          # 创建虚拟环境（只需一次）
+source .venv/bin/activate      # 激活：提示符前出现 (.venv)
+pip install -e .
+```
+
+**Windows（PowerShell）**
+
+```powershell
+git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
+# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
+cd aimika_bridge-sdk
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1   # 若提示禁止运行脚本，见 03 篇说明
+pip install -e .
+```
+
+> `.venv` 是上面 `python3 -m venv .venv`（Windows 为 `py -m venv .venv`）创建的虚拟环境，把依赖装在项目目录内、不污染系统 Python。激活后所有示例直接写 `python ...`；用 `deactivate` 退出。详见 03 篇。
+> 完整使用文档：<https://github.com/HonestQiao/aimika_bridge-docs> ｜ <https://gitee.com/honestqiao/aimika_bridge-docs>
+
+## 导入与实例化
+
+```python
+from aimika_bridge import Aimika_bridge
+
+# 方式一：分步连接
+b = Aimika_bridge().connect()
+...
+b.close()
+
+# 方式二：上下文管理器（推荐，自动释放串口）
+with Aimika_bridge() as b:
+    print(b.info)
+```
+
+## 串口怎么选
+
+三种方式，按优先级：
+
+| 方式 | 写法 | 说明 |
+| --- | --- | --- |
+| 构造参数 | `Aimika_bridge("/dev/cu.usbmodem142101")` | 最高优先级；示例的 `--port` 最终走这条 |
+| 环境变量 | `AIMIKA_BRIDGE_PORT=/dev/cu.SLAB_USBtoUART` | 不改代码时指定 |
+| 自动发现 | `Aimika_bridge()` | 按 VID:PID `04D8:00DD` 找板载 MCP2221，默认模式直接用 |
+
+**默认读取什么串口**：什么都不传时，SDK 扫描所有串口找 VID:PID `04D8:00DD` 的设备——正是板载 MCP2221，对应默认 USB 模式。找到一块直接用；找到多块会报错要求显式指定；一块都没有提示检查 USB 线和电源。
+
+可用 `Aimika_bridge.ports()` 列出所有串口及识别结果。端口名因机而异：macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`。
+
+> **编码器例外**：编码器与 USB 串口共用 RB6/RB7，需要 J6 模式（SW2 拨下位、按住 RA7 开机），串口改走 J6 的 USB2TTL，须显式指定端口。详见 17 篇。
+
+## 第一个例子
+
+配套代码：`code/04_sdk_quickstart.py`
+
+```python
+from aimika_bridge import Aimika_bridge
+
+with Aimika_bridge() as b:
+    print("板子信息:", b.info)
+    print("温度: %.2f °C, 湿度: %.1f %%RH" % (b.temperature(), b.humidity()))
+    b.oled.clear().text("Hello AI米卡", 0, 24, 16).show()
+```
+
+真板实测输出：
+
+```
+板子信息: {'fw': '1.0.0', 'proto': 1, 'baud': 115200, 'up_ms': 179039, 'devices': [...]}
+温度: 17.80 °C, 湿度: 63.5 %RH
+已显示到 OLED
+```
+
+> 图片占位：OLED 显示"Hello AI米卡"实照（待补拍，放入 `assets/sdk_quickstart_oled.jpg`）。
+
+## 门面 API 全景
+
+所有功能都从 `b` 出发，无需直接发串口命令：
+
+| 门面 | 用途 | 示例 |
+| --- | --- | --- |
+| `b.oled` | 屏幕 | `b.oled.text("你好",0,0,16).show()` |
+| `b.led` | LED | `b.led.on()` |
+| `b.buzzer` / `b.speaker` | 声音 | `b.speaker.play("小星星")` |
+| `b.motor` | 马达 | `b.motor.run(300)` |
+| `b.buttons` | 按键 | `b.buttons.state()` |
+| `b.imu` / `b.sht40` / `b.tcn75` / `b.light` | 传感器 | `b.sht40.read()` |
+| `b.power` / `b.adc` | 电源与 ADC | `b.power.volts()` |
+| `b.rtc` / `b.eeprom` | 时钟与存储 | `b.rtc.now()` |
+| `b.ir` | 红外 | `b.ir.wait()` |
+| `b.sensors()` | 一口气读全部 | `b.sensors()` |
+
+## 没有板子也能玩
+
+```python
+b = Aimika_bridge(simulate=True).connect()
+```
+
+模拟器的读数是模拟值，但所有 API 都能跑，适合先熟悉接口。
+
+## 遇到问题
+
+| 现象 | 处理 |
+| --- | --- |
+| 连接失败 | 检查供电、线、串口是否被占用 |
+| 找不到串口 | 默认只认 MCP2221；其他 USB2TTL 需显式 `--port` |
+| J6 模式不回话 | J6 口必须显式指定串口，不能用自动发现 |
+| 波特率异常 | SDK 握手时会自动遍历波特率找到固件实际使用的那档 |
+
+## 小结
+
+门面统一，换调用方式（CLI / MCP / Skill）不动业务逻辑——这是这套 SDK 的设计核心。

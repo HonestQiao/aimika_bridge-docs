@@ -1,0 +1,50 @@
+# aimika_bridge 使用文档
+
+> 让AI米卡成为AI时代第一快全功能的小小开发板
+
+aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接固件与配套 Python SDK。
+本套文档带你从开箱到 AI 调用，覆盖烧录、命令行、Python、传感器与 MCP / Skill。
+
+- 固件仓库：GitHub <https://github.com/HonestQiao/aimika_bridge-firmware> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-firmware>
+- SDK 仓库：GitHub <https://github.com/HonestQiao/aimika_bridge-sdk> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-sdk>
+- 文档仓库（本仓库）：GitHub <https://github.com/HonestQiao/aimika_bridge-docs> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-docs>
+- 实践分享帖：<https://forum.eepw.com.cn/thread/402951/1>
+
+## 文档目录
+
+| 编号 | 文档 | 内容 | 配套代码 |
+| --- | --- | --- | --- |
+| 01 | [系列导读与总览](01-overview.md) | 阅读路径、准备工作、资源索引 | — |
+| 02 | [烧录固件](02-flashing.md) | SNAP 接线、二次复位、状态屏验证 | — |
+| 03 | [命令行操作](03-cli.md) | 15 条命令、doctor 自检、JSON 输出 | — |
+| 04 | [Python SDK 快速上手](04-sdk-quickstart.md) | 导入、实例化、串口选择、模拟器 | `code/04_sdk_quickstart.py` |
+| 05 | [LED 控制](05-led.md) | 亮灭、亮度、闪烁 | `code/05_led.py` |
+| 06 | [按键读取](06-buttons.md) | 状态、等待、边沿事件 | `code/06_buttons.py` |
+| 07 | [发声](07-sound.md) | 蜂鸣器、扬声器、内置曲目 | `code/07_sound.py` |
+| 08 | [震动](08-motor.md) | 马达震动 | `code/08_motor.py` |
+| 09 | [OLED 显示与 Bad Apple](09-oled.md) | 文字、图形、动画 | `code/09_oled_badapple.py` |
+| 10 | [温湿度 SHT40](10-temp-humidity.md) | 温度、湿度、上屏 | `code/10_temp_humidity.py` |
+| 11 | [板温与光照](11-temp-light.md) | TCN75、RPR-0521RS | `code/11_board_temp_light.py` |
+| 12 | [IMU 加速度与陀螺](12-imu.md) | 三轴、校零 | `code/12_imu.py` |
+| 13 | [电源电压与 ADC](13-power-adc.md) | PAC1954、ADC | `code/13_power_adc.py` |
+| 14 | [RTC 板载时钟](14-rtc.md) | 读时间、对时 | `code/14_rtc.py` |
+| 15 | [EEPROM 读写](15-eeprom.md) | 掉电保持存储 | `code/15_eeprom.py` |
+| 16 | [红外遥控接收](16-ir.md) | NEC 解码、两类遥控器 | `code/16_ir.py` |
+| 17 | [旋转编码器](17-encoder.md) | J6 模式、ENC 命令、双串口 | `code/17_encoder.py` |
+| 18 | [MCP 服务器](18-mcp.md) | 13 个工具、客户端配置 | `code/18_mcp_config.json` |
+| 19 | [Skill](19-skill.md) | 智能体闭环、传感器上屏 | `code/19_skill_snippet.py` |
+
+## 通用约定
+
+- 版本口径：固件 `v1.0.0`、协议 `1`、SDK `1.0.0`。
+- 端口：除编码器篇外，所有功能都走**默认串口**（板载 MCP2221、USB 模式），不写 `--port` 即可。
+- 跨平台：命令同时给 macOS 与 Windows 写法，端口名因机而异（macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`）。
+- 无板子：所有示例都支持 `--sim` 模拟器模式，读数为模拟值。
+- 代码：`code/` 目录每个文件与对应文档编号一致，可直接运行。
+
+## 图片占位
+
+以下位置预留图片，待补拍后放入 `assets/` 并在文档中引用：
+
+- 系统全貌、SNAP 接线、OLED 状态屏（USB / J6）、J6 的 TX1/RX1 引脚位置
+- LED、按键、OLED 现象照，传感器上屏照，终端命令输出截图
