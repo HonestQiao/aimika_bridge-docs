@@ -19,7 +19,7 @@ def main() -> None:
     args = p.parse_args()
 
     with Aimika_bridge(args.port, simulate=args.sim).connect() as b:
-        # 门面一览：所有功能都从 b 出发
+        # 接口一览：所有功能都从 b 出发
         print("板子信息:", b.info)
         print("温度: %.2f °C, 湿度: %.1f %%RH" % (b.temperature(), b.humidity()))
         b.oled.clear().text("Hello AI米卡", 0, 24, 16).show()

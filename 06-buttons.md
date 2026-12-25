@@ -11,7 +11,7 @@
 
 ## 按键布局
 
-`up` `down` `left` `right` `ok` 是五向键；`reset` 是 RA1 上那个键（aimika_bridge 固件下按它不复位，就是个普通按键）。
+`up` `down` `left` `right` `ok` 是五向键；`an3` 是 AN3（RA1）扩展按键，普通输入，不会复位（硬件复位键是 AN1 / RE3/MCLR）。
 
 ## 动手
 
@@ -45,7 +45,7 @@ aimika_bridge keys wait ok --timeout 5
 实跑 `code/06_buttons.py`（无人按键时）：
 
 ```
-当前按键: {'up': False, 'down': False, 'left': False, 'right': False, 'ok': False, 'reset': False}
+当前按键: {'up': False, 'down': False, 'left': False, 'right': False, 'ok': False, 'an3': False}
 按下任意键（5 秒内）...
 按下的键: None
 最近事件: []
@@ -58,7 +58,7 @@ aimika_bridge keys wait ok --timeout 5
 | 现象 | 处理 |
 | --- | --- |
 | `wait()` 返回 None | 超时内没按键，属正常；检查 timeout 是否太短 |
-| `reset` 键按了会复位？ | 本固件下它是普通按键，不会复位 |
+| `an3` 键按了会复位？ | 不会，它是 AN3（RA1）普通按键；真正复位按 AN1（RE3/MCLR） |
 | 快速按一下读不到 | 用 `events()` 而非轮询 `state()` |
 
 ## 小结

@@ -2,7 +2,7 @@
 
 > 让AI米卡成为AI时代第一快全功能的小小开发板
 
-从 `import` 到第一个动作，讲清串口怎么选、门面 API 长什么样。
+从 `import` 到第一个动作，讲清串口怎么选、核心 API 长什么样。
 
 ## 安装
 
@@ -85,13 +85,13 @@ with Aimika_bridge() as b:
 已显示到 OLED
 ```
 
-> 图片占位：OLED 显示"Hello AI米卡"实照（待补拍，放入 `assets/sdk_quickstart_oled.jpg`）。
+![图 04-01 OLED 显示「Hello AI米卡」](assets/04-01_sdk_oled.jpg)
 
-## 门面 API 全景
+## 核心 API 全景
 
 所有功能都从 `b` 出发，无需直接发串口命令：
 
-| 门面 | 用途 | 示例 |
+| 接口 | 用途 | 示例 |
 | --- | --- | --- |
 | `b.oled` | 屏幕 | `b.oled.text("你好",0,0,16).show()` |
 | `b.led` | LED | `b.led.on()` |
@@ -103,6 +103,40 @@ with Aimika_bridge() as b:
 | `b.rtc` / `b.eeprom` | 时钟与存储 | `b.rtc.now()` |
 | `b.ir` | 红外 | `b.ir.wait()` |
 | `b.sensors()` | 一口气读全部 | `b.sensors()` |
+
+## 实例：带边框的温湿度牌
+
+把传感器读数与屏幕排版组合成一个循环刷新应用。配套代码：`code/04_weather_badge.py`。
+
+```bash
+python code/04_weather_badge.py                # 真板：默认串口自动发现，每 2 秒刷新
+python code/04_weather_badge.py --port <串口>    # 真板：显式指定串口
+python code/04_weather_badge.py --sim --once     # 模拟器：刷新一次并导出预览图
+```
+
+```python
+import time
+from aimika_bridge import Aimika_bridge
+
+with Aimika_bridge() as b:
+    while True:
+        t, h = b.sht40.read()
+        d = b.oled.clear().draw           # 每轮先清屏，避免数字变化留残影
+        d.rectangle((0, 0, 127, 63), outline=255)
+        d.text((10, 10), f"TEMP {t:.1f}C", fill=255)
+        d.text((10, 30), f"HUMI {h:.0f}%", fill=255)
+        b.oled.show()
+        time.sleep(2)
+```
+
+涉及三个接口：`b.sht40.read()` 读数、`b.oled.draw` 排版（Pillow `ImageDraw`，128×64 灰度画布）、`b.oled.show()` 送屏。`--sim --once` 使用模拟器读数，并调用 `b.oled.save()` 导出 4 倍预览 PNG：
+
+```
+温度 23.5 °C，湿度 45 %RH，已刷新 OLED
+已保存预览图: 04_weather_badge.png
+```
+
+![图 04-02 带边框的温湿度牌（OLED 实拍）](assets/04-02_weather_badge.jpg)
 
 ## 没有板子也能玩
 
@@ -123,4 +157,4 @@ b = Aimika_bridge(simulate=True).connect()
 
 ## 小结
 
-门面统一，换调用方式（CLI / MCP / Skill）不动业务逻辑——这是这套 SDK 的设计核心。
+接口统一，换调用方式（CLI / MCP / Skill）不动业务逻辑——这是这套 SDK 的设计核心。
