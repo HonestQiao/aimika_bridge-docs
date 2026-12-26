@@ -20,7 +20,7 @@ def main() -> None:
 
     with Aimika_bridge(args.port, simulate=args.sim).connect() as b:
         # 编码器仅在 J6 模式可用：
-        #   SW2 拨下位 → 按住 RA7 开机 → 显式 --port /dev/cu.SLAB_USBtoUART
+        #   SW2 拨下位 → 按住 RA7 开机记住 ENC（按住 AN2 开机可切回 UART） → 显式 --port /dev/cu.SLAB_USBtoUART
         # SDK 未封装编码器读数，用 raw 命令：ENC 读累计步数，ENC R 读并清零
         line = b.board.command("ENC")
         print("ENC:", line)

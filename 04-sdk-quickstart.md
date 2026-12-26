@@ -62,7 +62,7 @@ with Aimika_bridge() as b:
 
 可用 `Aimika_bridge.ports()` 列出所有串口及识别结果。端口名因机而异：macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`。
 
-> **编码器例外**：编码器与 USB 串口共用 RB6/RB7，需要 J6 模式（SW2 拨下位、按住 RA7 开机），串口改走 J6 的 USB2TTL，须显式指定端口。详见 17 篇。
+> **编码器例外**：编码器与 USB 串口共用 RB6/RB7，需要 J6 模式（按住 RA7 开机记住 ENC，按住 AN2 开机切回并记住 UART；SW2 仍须拨下位编码器），串口改走 J6 的 USB2TTL，须显式指定端口。详见 17 篇。
 
 ## 第一个例子
 
@@ -80,7 +80,7 @@ with Aimika_bridge() as b:
 真板实测输出：
 
 ```
-板子信息: {'fw': '1.0.0', 'proto': 1, 'baud': 115200, 'up_ms': 179039, 'devices': [...]}
+板子信息: {'fw': '1.0.1', 'proto': 1, 'baud': 115200, 'up_ms': 179039, 'devices': [...]}
 温度: 17.80 °C, 湿度: 63.5 %RH
 已显示到 OLED
 ```

@@ -2,7 +2,7 @@
 
 > 让AI米卡成为AI时代第一快全功能的小小开发板
 
-让板子跑上 aimika_bridge v1.0.0。SDK 随包附带发布版 hex，多数情况无需自己编译。
+让板子跑上 aimika_bridge v1.1.0。SDK 随包附带发布版 hex，多数情况无需自己编译。
 
 ## 什么情况需要烧录
 
@@ -15,7 +15,7 @@
 | 项目 | 说明 |
 | --- | --- |
 | 烧录器 | MPLAB SNAP（ICSP） |
-| 固件 | `aimika_bridge_v1.0.0.hex`（SDK 包内 `firmware/` 或固件仓库） |
+| 固件 | `aimika_bridge_v1.1.0.hex`（SDK 包内 `firmware/` 或固件仓库） |
 | 供电 | 板子先经 Type-C 上电——**SNAP 不供电** |
 
 ## 硬件接线
@@ -33,7 +33,7 @@ ICSP 接口 **J4↔J5 1–5 顺序直连**（一一对应，不交叉）。
 用仓库脚本（macOS，需本机装有 MPLAB IPE）：
 
 ```bash
-./flash.sh                          # 用仓库内 firmware/aimika_bridge_v1.0.0.hex
+./flash.sh                          # 用仓库内 firmware/aimika_bridge_v1.1.0.hex
 ./flash.sh /路径/to/其它.hex         # 指定 hex
 ```
 
@@ -49,7 +49,7 @@ SNAP 经 ICSP 的 MCLR 线接管复位，烧录结束释放后芯片可能仍钳
 
 ```
 AIMIKA_BRIDGE
-FW 1.0.0  P1
+FW 1.1.0  P1
 UART USB 115200
 SW2 ↑ UART
 ENC  OFF
@@ -66,6 +66,6 @@ ENC  OFF
 | 现象 | 处理 |
 | --- | --- |
 | 读不到器件 ID | 检查 J4↔J5 是否 1–5 顺序直连、板子是否已 Type-C 上电 |
-| 校验失败 | 重插 SNAP、换 USB 口，确认 hex 文件 md5 为 `e3db4f759c0938f7428cbba2e7fe0879` |
+| 校验失败 | 重插 SNAP、换 USB 口，确认 hex 文件 md5 为 `e25bfac29ea75b83b8740ad8424781e7` |
 | 烧完不跑 | 没做二次复位——再烧一次 |
 | 找不到 ipecmd.sh | 用环境变量 `IPE` 指向本机 MPLAB IPE 的路径 |

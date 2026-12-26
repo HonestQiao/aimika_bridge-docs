@@ -82,7 +82,7 @@ python tools/verify_mcp.py --real     # 真板
 
 > **你**：米卡现在连上了吗？把温度、湿度、亮度用中文显示到屏幕上。
 >
-> **AI**：板子已在线（固件 v1.0.0、协议 1）。
+> **AI**：板子已在线（固件 v1.1.0、协议 1）。
 > 温度 17.5 C / 湿度 69.9 % / 亮度 128，已中文显示到 OLED。
 
 大模型自行判断"先看板子在不在 → 一次读取温湿度与光照 → 中文上屏 → 回报"，把工具选择、参数填写、调用顺序全部包办。上面这句回报中的数值来自真实板子的一次实测；换时间或光照条件，读数会随之变化。
@@ -92,7 +92,7 @@ python tools/verify_mcp.py --real     # 真板
 以下是智能体内部调用的真实返回，供排查与二次开发核对，**用户无需手写，也无需记忆**。这些 JSON 来自真板上的多次独立实测，并非同一次会话的连续记录：
 
 ```text
-board_info      → {"fw": "1.0.0", "proto": 1, "devices": [16, 56, 60, 68, 73, 80, 87, 107, 111], "port": "/dev/cu.usbmodem14201", "simulate": false, ...}
+board_info      → {"fw": "1.1.0", "proto": 1, "devices": [16, 56, 60, 68, 73, 80, 87, 107, 111], "port": "/dev/cu.usbmodem14201", "simulate": false, ...}
 show_env_panel  → {"temp_c": 17.54, "humidity": 69.9, "light": {"data0": 128, "data1": 18, "prox": 1}, "shown_on_oled": true}
 eeprom_write    → {"addr": 4096, "bytes": 4}
 eeprom_read     → {"addr": 4096, "data_hex": "deadbeef"}
@@ -103,13 +103,13 @@ ping {"n": 5}   → {"min": 3.34, "median": 3.45, "max": 4.06, "n": 5}
 
 ```text
 === MCP 客户端验证（模拟器模式）===
-服务器: aimika_bridge v1.0.0
+服务器: aimika_bridge v1.0.1
 工具列表（38 个）:
   - board_info: 板子信息：固件版本、协议、运行时间、器件地址、复位原因。
   - show_env_panel: 一次读取温度、湿度、光照，并用中文三行显示到 OLED...
   ...
 逐项调用:
-  [OK] board_info({}) -> {"fw": "1.0.0", "proto": 1, ...}
+  [OK] board_info({}) -> {"fw": "1.1.0", "proto": 1, ...}
   [OK] show_env_panel({}) -> {"temp_c": 23.5, "humidity": 45.0, ...}
   ...
 结果: 32/32 通过

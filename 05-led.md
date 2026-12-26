@@ -49,7 +49,7 @@ LED：亮 → 半亮 → 灭 → 闪烁
 
 | 现象 | 处理 |
 | --- | --- |
-| LED 不亮 | 确认板子已上电、固件是 v1.0.0；跑 `aimika_bridge doctor` 自检 |
+| LED 不亮 | 确认板子已上电、固件是 v1.1.0；跑 `aimika_bridge doctor` 自检 |
 | 亮度方向反了 | `level()` 是占空比反向，0 最亮、1 最暗 |
 | 退出后 LED 还亮 | 程序里调 `b.led.off()`，或 `b.stop_all()` 停掉所有输出 |
 

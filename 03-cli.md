@@ -17,7 +17,7 @@ cd aimika_bridge-sdk
 python3 -m venv .venv          # 创建虚拟环境（只需一次）
 source .venv/bin/activate      # 激活：提示符前出现 (.venv)
 pip install -e .               # 需要 MCP 时改用 pip install -e ".[mcp]"
-aimika_bridge --version        # 应显示 1.0.0
+aimika_bridge --version        # 应显示 1.0.1
 ```
 
 **Windows（PowerShell）**
@@ -42,7 +42,7 @@ aimika_bridge --version
 | 选项 | 作用 |
 | --- | --- |
 | `-h`, `--help` | 显示帮助并退出（见下方"随时查帮助"） |
-| `--version` | 显示版本号，如 `aimika_bridge 1.0.0` |
+| `--version` | 显示版本号，如 `aimika_bridge 1.0.1` |
 | `--port PORT` | 指定串口；默认模式下可省略（自动发现 MCP2221），也可用环境变量 `AIMIKA_BRIDGE_PORT` |
 | `--baud BAUD` | 波特率，默认 115200；动画可试 460800 |
 | `--sim` | 不接板子，用模拟器 |
@@ -77,7 +77,7 @@ aimika_bridge doctor
 [OK] 字体：Hiragino Sans GB 16px（中文）
 [OK] 串口：找到 AI 米卡（MCP2221，VID:PID=04D8:00DD）
 [OK] 连接：/dev/cu.usbmodem14201，找到时波特率 115200
-[OK] 固件：aimika_bridge v1.0.0，协议 1
+[OK] 固件：aimika_bridge v1.1.0，协议 1
 [OK] I2C 器件：9 个：10,38,3C,44,49,50,57,6B,6F
 [OK] 延迟：往返中位 2.84 ms（最大 3.04）
 [OK] 复位记录：POR BOR；第 1 次启动
