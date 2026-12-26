@@ -22,7 +22,7 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 | 06 | [按键读取](06-buttons.md) | 状态、等待、边沿事件 | `code/06_buttons.py` |
 | 07 | [发声](07-sound.md) | 蜂鸣器、扬声器、内置曲目 | `code/07_sound.py` |
 | 08 | [震动](08-motor.md) | 马达震动 | `code/08_motor.py` |
-| 09 | [OLED 显示与 Bad Apple](09-oled.md) | 文字、图形、动画 | `code/09_oled_badapple.py` |
+| 09 | [OLED 显示与 Bad Apple](09-oled.md) | 文字、图形、动画、mp4 声画同播 | `code/09_oled_badapple.py`、`code/09_mp4_play.py` |
 | 10 | [温湿度 SHT40](10-temp-humidity.md) | 温度、湿度、上屏 | `code/10_temp_humidity.py` |
 | 11 | [板温与光照](11-temp-light.md) | TCN75、RPR-0521RS | `code/11_board_temp_light.py` |
 | 12 | [IMU 加速度与陀螺](12-imu.md) | 三轴、校零 | `code/12_imu.py` |

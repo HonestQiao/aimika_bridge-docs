@@ -125,6 +125,45 @@ python code/09_oled_frames.py --baud 115200 # 想用默认波特率
 
 > 图片占位：Bad Apple 在 OLED 上的实拍（待补拍，放入 `assets/bad_apple_oled.jpg`）。现有 `assets/bad_apple_preview.mp4` 是模拟 OLED 效果的放大预览，可作参考。
 
+### mp4 声画同播
+
+让板子同时输出画面与声音，用 `code/09_mp4_play.py`：ffmpeg 抽帧走上面的 `OLEDFRAME` 通道，音轨则按 22050 Hz 短时 FFT 提取主频、量化成半音，编成固件 `MELODY <dev> *<4n>` 的音符表（每音符 4 字节：uint16 频率 Hz（0＝休止）+ uint16 时长 ms，小端，单段 ≤256 音符）送进外部 SRAM，由固件异步播放。画面与旋律共用起点、各自推进：上一段旋律播完立刻发下一段，画面按视频时间戳推帧，落后超过 0.35 秒即跳帧。
+
+仓库自带 15 秒短素材 `assets/bad_apple_preview.mp4`，可直接试：
+
+```bash
+# 只解析素材，不连串口、不发声（核对帧数、音符数与分段）
+python code/09_mp4_play.py --dry-run assets/bad_apple_preview.mp4
+# 真板：OLED 放画面，SP2 扬声器播量化旋律
+python code/09_mp4_play.py assets/bad_apple_preview.mp4
+# 改用 SP1 蜂鸣器（30Hz 起，低音更完整）
+python code/09_mp4_play.py --dev 1 assets/bad_apple_preview.mp4
+# 任意 mp4，只播前 15 秒
+python code/09_mp4_play.py --seconds 15 /path/to/video.mp4
+```
+
+关键代码是音符表的打包与发送：
+
+```python
+import struct
+
+def note_bytes(notes):
+    """[(hz, ms), ...] → 固件 MELODY 音符表（小端 uint16 频率 + uint16 毫秒）"""
+    return b"".join(struct.pack("<HH", hz, ms) for hz, ms in notes)
+
+payload = note_bytes([(523, 200), (0, 50), (659, 200)])
+ser.write(b"MELODY 2 *%d\n" % len(payload) + payload)   # 2 = SP2 扬声器
+```
+
+`--dry-run` 对 15 秒预览素材的实际输出：
+
+```
+画面：181 帧 @ 12fps（15.08s）
+声音：644 音符 / 6 段，SP2，总时长 14.81s
+```
+
+边界：固件只能播单声部量化旋律，不是 PCM/WAV/MP3 原曲；SP2 扬声器 490 Hz 起，低频会被抬升，需要保留低音用 `--dev 1`。音轨总时长可能略短于画面（尾部静音被滤除）；若需要原曲音质，由电脑端播放器放音即可。
+
 ## 验证现象
 
 实跑 `code/09_oled.py --sim` 输出：
@@ -150,4 +189,4 @@ clear：清屏
 
 ## 小结
 
-OLED 是所有传感器数据的出口。文字与屏幕控制在 `code/09_oled.py`，迷你仪表盘在 `code/09_oled_panel.py`，逐帧演示在 `code/09_oled_frames.py`，完整动画在 `code/09_oled_badapple.py`——每段代码都有可直接运行的独立文件。后面每篇传感器都能顺带演示上屏。
+OLED 是所有传感器数据的出口。文字与屏幕控制在 `code/09_oled.py`，迷你仪表盘在 `code/09_oled_panel.py`，逐帧演示在 `code/09_oled_frames.py`，完整动画在 `code/09_oled_badapple.py`，带声音的 mp4 同播在 `code/09_mp4_play.py`——每段代码都有可直接运行的独立文件。后面每篇传感器都能顺带演示上屏。
