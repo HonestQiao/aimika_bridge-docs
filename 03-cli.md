@@ -77,7 +77,7 @@ aimika_bridge doctor
 [OK] 字体：Hiragino Sans GB 16px（中文）
 [OK] 串口：找到 AI 米卡（MCP2221，VID:PID=04D8:00DD）
 [OK] 连接：/dev/cu.usbmodem14201，找到时波特率 115200
-[OK] 固件：aimika_bridge v1.1.0，协议 1
+[OK] 固件：aimika_bridge v1.1.1，协议 1
 [OK] I2C 器件：9 个：10,38,3C,44,49,50,57,6B,6F
 [OK] 延迟：往返中位 2.84 ms（最大 3.04）
 [OK] 复位记录：POR BOR；第 1 次启动
