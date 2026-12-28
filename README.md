@@ -34,6 +34,8 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 | 18 | [MCP 服务器](18-mcp.md) | 38 个工具、客户端配置 | `code/18_mcp_config.json` |
 | 19 | [Skill](19-skill.md) | 38 项能力、无 MCP 可独立运行、安装地址 | `code/19_skill_snippet.py` |
 
+另附两篇游戏扩展脚本：`code/21_pacman.py`（吃豆人）、`code/24_snake.py`（贪吃蛇），均自带启动菜单、跟随窗口与可选 IMU 倾斜控向，可直接运行。
+
 ## 通用约定
 
 - 版本口径：固件 `v1.1.1`、协议 `1`、SDK `1.0.1`。
