@@ -6,31 +6,32 @@
 
 ## 安装
 
-SDK 以源码方式安装，GitHub 与 Gitee 均可，任选其一（国内推荐 Gitee）。依赖只有 `pyserial` 和 `Pillow`。
+SDK 已发布到 PyPI，一条 pip 命令即可安装（当前版本 1.2.0）。依赖只有 `pyserial` 和 `Pillow`（MCP 为可选依赖）。
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
-# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
-cd aimika_bridge-sdk
-python3 -m venv .venv          # 创建虚拟环境（只需一次）
+python3 -m venv .venv          # 创建虚拟环境（只需一次，推荐）
 source .venv/bin/activate      # 激活：提示符前出现 (.venv)
-pip install -e .
+pip install aimika-bridge
 ```
 
 **Windows（PowerShell）**
 
 ```powershell
-git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
-# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
-cd aimika_bridge-sdk
-py -m venv .venv
+py -m venv .venv               # 创建虚拟环境（只需一次，推荐）
 .\.venv\Scripts\Activate.ps1   # 若提示禁止运行脚本，见 03 篇说明
-pip install -e .
+pip install aimika-bridge
 ```
 
+> 不想用虚拟环境，也可直接 `pip install aimika-bridge`；国内下载慢可加镜像源 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。PyPI 项目页：<https://pypi.org/project/aimika-bridge/>。
+>
+> 源码开发或离线安装：克隆 SDK 仓库后执行 `pip install -e .`，或用 Release 中的 wheel 执行 `pip install aimika_bridge-1.2.0-py3-none-any.whl`。仓库：<https://github.com/HonestQiao/aimika_bridge-sdk> ｜ <https://gitee.com/honestqiao/aimika_bridge-sdk>。
+>
 > `.venv` 是上面 `python3 -m venv .venv`（Windows 为 `py -m venv .venv`）创建的虚拟环境，把依赖装在项目目录内、不污染系统 Python。激活后所有示例直接写 `python ...`；用 `deactivate` 退出。详见 03 篇。
+>
+> 本文档配套的 `code/` 示例在 docs 仓库中；运行示例时先克隆 docs 仓库，在其根目录激活装好 SDK 的虚拟环境，再执行 `python code/xxx.py`。
+>
 > 完整使用文档：<https://github.com/HonestQiao/aimika_bridge-docs> ｜ <https://gitee.com/honestqiao/aimika_bridge-docs>
 
 ## 导入与实例化

@@ -10,16 +10,18 @@ MCP（Model Context Protocol）让 AI 客户端把外部能力当作"工具"调�
 
 ## 安装与配置
 
-MCP 是可选依赖，核心 SDK 不受影响。在 03 篇激活的虚拟环境中、SDK 源码目录下执行：
+MCP 是可选依赖，核心 SDK 不受影响。在 03 篇创建的虚拟环境中执行：
 
 ```bash
-pip install -e ".[mcp]"
+pip install "aimika-bridge[mcp]"
 ```
+
+（源码安装方式：克隆 SDK 仓库后在目录内执行 `pip install -e ".[mcp]"`。）
 
 安装后即可取得本机 `aimika_bridge-mcp` 的路径：
 
-- **macOS / Linux**：`which aimika_bridge-mcp`，形如 `/路径/to/aimika_bridge-sdk/.venv/bin/aimika_bridge-mcp`
-- **Windows（PowerShell）**：`(Get-Command aimika_bridge-mcp).Source` 或 `where aimika_bridge-mcp`，形如 `C:\...\aimika_bridge-sdk\.venv\Scripts\aimika_bridge-mcp.exe`
+- **macOS / Linux**：`which aimika_bridge-mcp`，形如 `/你的路径/.venv/bin/aimika_bridge-mcp`
+- **Windows（PowerShell）**：`(Get-Command aimika_bridge-mcp).Source` 或 `where aimika_bridge-mcp`，形如 `C:\...\.venv\Scripts\aimika_bridge-mcp.exe`
 
 客户端配置（`mcpServers` 段），配套示例 `code/18_mcp_config.json`：
 
@@ -29,7 +31,7 @@ pip install -e ".[mcp]"
 {
   "mcpServers": {
     "aimika_bridge": {
-      "command": "/你的路径/aimika_bridge-sdk/.venv/bin/aimika_bridge-mcp"
+      "command": "/你的路径/.venv/bin/aimika_bridge-mcp"
     }
   }
 }
@@ -41,7 +43,7 @@ pip install -e ".[mcp]"
 {
   "mcpServers": {
     "aimika_bridge": {
-      "command": "C:\\Users\\你的用户名\\aimika_bridge-sdk\\.venv\\Scripts\\aimika_bridge-mcp.exe"
+      "command": "C:\\Users\\你的用户名\\.venv\\Scripts\\aimika_bridge-mcp.exe"
     }
   }
 }

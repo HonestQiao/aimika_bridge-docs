@@ -6,32 +6,30 @@
 
 ## 安装
 
-SDK 以源码方式安装，GitHub 与 Gitee 均可，任选其一（国内推荐 Gitee）：
+SDK 已发布到 PyPI，可直接用 pip 安装（当前版本 1.2.0）：
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
-# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
-cd aimika_bridge-sdk
-python3 -m venv .venv          # 创建虚拟环境（只需一次）
+python3 -m venv .venv          # 创建虚拟环境（只需一次，推荐）
 source .venv/bin/activate      # 激活：提示符前出现 (.venv)
-pip install -e .               # 需要 MCP 时改用 pip install -e ".[mcp]"
-aimika_bridge --version        # 应显示 1.2.0
+pip install aimika-bridge      # 需要 MCP 时改用 pip install "aimika-bridge[mcp]"
+aimika_bridge --version        # 应显示 aimika_bridge 1.2.0
 ```
 
 **Windows（PowerShell）**
 
 ```powershell
-git clone https://github.com/HonestQiao/aimika_bridge-sdk.git
-# 或国内镜像：git clone https://gitee.com/honestqiao/aimika_bridge-sdk.git
-cd aimika_bridge-sdk
-py -m venv .venv               # 创建虚拟环境（只需一次）
+py -m venv .venv               # 创建虚拟环境（只需一次，推荐）
 .\.venv\Scripts\Activate.ps1   # 激活：提示符前出现 (.venv)
-pip install -e .               # 需要 MCP 时改用 pip install -e ".[mcp]"
+pip install aimika-bridge      # 需要 MCP 时改用 pip install "aimika-bridge[mcp]"
 aimika_bridge --version
 ```
 
+> 不想用虚拟环境，也可直接 `pip install aimika-bridge`（或用 `pipx install aimika-bridge` 只装命令行工具）。国内下载慢可加镜像源：`pip install -i https://pypi.tuna.tsinghua.edu.cn/simple aimika-bridge`。PyPI 项目页：<https://pypi.org/project/aimika-bridge/>。
+>
+> 需要修改源码或离线安装时，可克隆 SDK 仓库后在目录内执行 `pip install -e .`（或 `pip install -e ".[mcp]"`），仓库地址：<https://github.com/HonestQiao/aimika_bridge-sdk> ｜ <https://gitee.com/honestqiao/aimika_bridge-sdk>；也可从仓库 Release 下载 wheel 本地安装。
+>
 > `.venv` 就是上面 `python3 -m venv .venv`（Windows 为 `py -m venv .venv`）创建的虚拟环境，把依赖装在项目目录内、不污染系统 Python。只需创建一次；每次新开终端都要先激活，看到提示符前的 `(.venv)` 即为成功，此后所有示例直接写 `python ...`、`aimika_bridge ...` 即可；用 `deactivate` 退出。
 >
 > Windows 若激活时提示"禁止运行脚本"，可改用 CMD 执行 `.venv\Scripts\activate.bat`，或在 PowerShell 先运行 `Set-ExecutionPolicy -Scope Process RemoteSigned` 再激活。
