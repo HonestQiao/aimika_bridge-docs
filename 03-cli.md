@@ -17,7 +17,7 @@ cd aimika_bridge-sdk
 python3 -m venv .venv          # 创建虚拟环境（只需一次）
 source .venv/bin/activate      # 激活：提示符前出现 (.venv)
 pip install -e .               # 需要 MCP 时改用 pip install -e ".[mcp]"
-aimika_bridge --version        # 应显示 1.0.1
+aimika_bridge --version        # 应显示 1.2.0
 ```
 
 **Windows（PowerShell）**
@@ -42,7 +42,7 @@ aimika_bridge --version
 | 选项 | 作用 |
 | --- | --- |
 | `-h`, `--help` | 显示帮助并退出（见下方"随时查帮助"） |
-| `--version` | 显示版本号，如 `aimika_bridge 1.0.1` |
+| `--version` | 显示版本号，如 `aimika_bridge 1.2.0` |
 | `--port PORT` | 指定串口；默认模式下可省略（自动发现 MCP2221），也可用环境变量 `AIMIKA_BRIDGE_PORT` |
 | `--baud BAUD` | 波特率，默认 115200；动画可试 460800 |
 | `--sim` | 不接板子，用模拟器 |
@@ -77,21 +77,44 @@ aimika_bridge doctor
 [OK] 字体：Hiragino Sans GB 16px（中文）
 [OK] 串口：找到 AI 米卡（MCP2221，VID:PID=04D8:00DD）
 [OK] 连接：/dev/cu.usbmodem14201，找到时波特率 115200
-[OK] 固件：aimika_bridge v1.1.1，协议 1
+[OK] 固件：aimika_bridge v1.2.0，协议 1
+[OK] 启动模式：默认启动（直接运行）
 [OK] I2C 器件：9 个：10,38,3C,44,49,50,57,6B,6F
 [OK] 延迟：往返中位 2.84 ms（最大 3.04）
 [OK] 复位记录：POR BOR；第 1 次启动
+SDK 不随包附带固件；到固件仓库 https://github.com/HonestQiao/aimika_bridge-firmware 获取 aimika_bridge_v1.2.0.hex（SNAP 烧录）或 aimika_bridge_v1.2.0_app.hex（Type-C 串口烧录），或看文档 https://github.com/HonestQiao/aimika_bridge-docs
 结论：一切正常
 ```
 
-![图 03-01 doctor 自检终端输出](assets/03-01_cli_doctor.png)
+> SDK 不随包附带 hex，最后一行固件提示只在连接真板时出现（`--sim` 不打印）。
+
+![图 03-01 doctor 自检终端输出（早期 v1.1.0 实测截图，尚无固件提示行）](assets/03-01_cli_doctor.png)
+
+## info 板子信息
+
+```bash
+aimika_bridge info
+```
+
+示例输出（经 bootloader 启动时）：
+
+```
+固件：aimika_bridge v1.2.0（协议 1）
+启动模式：经 bootloader 启动（主界面显示 BL）
+串口：/dev/cu.usbmodem14201 @ 115200
+运行时间：179.0 秒
+I2C 器件：9 个：10,38,3C,44,49,50,57,6B,6F
+复位原因：POR BOR（第 1 次启动）
+```
+
+`--json` 输出中的 `boot` 字段取值：`"bootloader"`（经引导块启动）、`"direct"`（默认直接启动）；旧固件不返回 `boot=` 时为 `null`。对应固件 `HELLO` 应答中的 `boot=BOOTLOADER` / `boot=DIRECT`。
 
 ## 命令速查
 
 | 命令 | 作用 |
 | --- | --- |
 | `doctor` | 自检 |
-| `info` | 固件版本、运行时间、器件、复位原因 |
+| `info` | 固件版本、启动模式、运行时间、器件、复位原因 |
 | `ping [-n 50]` | 往返延迟 |
 | `led on\|off\|blink [ms]\|<0-100>` | LED |
 | `oled text 你好 [--x N --y N --size N] [--snapshot a.png]` | 显示文字 |

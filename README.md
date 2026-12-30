@@ -5,17 +5,14 @@
 aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接固件与配套 Python SDK。
 本套文档带你从开箱到 AI 调用，覆盖烧录、命令行、Python、传感器与 MCP / Skill。
 
-- 固件仓库：GitHub <https://github.com/HonestQiao/aimika_bridge-firmware> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-firmware>
-- SDK 仓库：GitHub <https://github.com/HonestQiao/aimika_bridge-sdk> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-sdk>
 - 文档仓库（本仓库）：GitHub <https://github.com/HonestQiao/aimika_bridge-docs> ｜ Gitee <https://gitee.com/honestqiao/aimika_bridge-docs>
-- 实践分享帖：<https://forum.eepw.com.cn/thread/402951/1>
 
 ## 文档目录
 
 | 编号 | 文档 | 内容 | 配套代码 |
 | --- | --- | --- | --- |
 | 01 | [系列导读与总览](01-overview.md) | 阅读路径、准备工作、资源索引 | — |
-| 02 | [烧录固件](02-flashing.md) | SNAP 接线、二次复位、状态屏验证 | — |
+| 02 | [烧录固件](02-flashing.md) | SNAP 接线与二次复位、Type-C 串口烧录（引导块 + `flash_app.py`）、主界面验证 | — |
 | 03 | [命令行操作](03-cli.md) | 15 条命令、doctor 自检、JSON 输出 | — |
 | 04 | [Python SDK 快速上手](04-sdk-quickstart.md) | 导入、实例化、串口选择、模拟器、带边框温湿度牌实例 | `code/04_sdk_quickstart.py`、`code/04_weather_badge.py` |
 | 05 | [LED 控制](05-led.md) | 亮灭、亮度、闪烁 | `code/05_led.py` |
@@ -38,15 +35,44 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 
 ## 通用约定
 
-- 版本口径：固件 `v1.1.1`、协议 `1`、SDK `1.0.1`。
+- 版本口径：固件 `v1.2.0`、协议 `1`、SDK `1.2.0`。
 - 端口：除编码器篇外，所有功能都走**默认串口**（板载 MCP2221、USB 模式），不写 `--port` 即可。
 - 跨平台：命令同时给 macOS 与 Windows 写法，端口名因机而异（macOS 形如 `/dev/cu.usbmodem142101`，Windows 形如 `COM3`）。
 - 无板子：所有示例都支持 `--sim` 模拟器模式，读数为模拟值。
 - 代码：`code/` 目录每个文件与对应文档编号一致，可直接运行。
 
-## 图片占位
+## 图片说明
 
-以下位置预留图片，待补拍后放入 `assets/` 并在文档中引用：
+`assets/` 已放入：系统全貌（`01-01`）、SW2 特写（`01-02`）、SNAP 接线（`02-01`）、旧版状态屏示意（`02-02`）、doctor 与 CLI 实拍（`03-01`～`03-03`）、SDK 与温湿度牌实拍（`04-01`、`04-02`），以及 Bad Apple 预览（`bad_apple_128x64_preview.png`、`bad_apple_preview.mp4`、`builtin_apple_preview.png`）。
 
-- 系统全貌、SNAP 接线、OLED 状态屏（USB / J6）、J6 的 TX1/RX1 引脚位置
-- LED、按键、OLED 现象照，传感器上屏照，终端命令输出截图
+05～19 各篇正文中的图片占位（LED、按键、发声、马达、OLED、传感器、RTC、EEPROM、红外、J6 引脚、MCP 客户端、Skill 对话等）仍待补拍，补好后放入 `assets/` 并在对应文档中替换占位行。
+
+## 相关链接
+
+### aimika-bootloader 仓库
+
+- GitHub：<https://github.com/HonestQiao/aimika-bootloader>
+- Gitee：<https://gitee.com/honestqiao/aimika-bootloader>
+- 说明：通用引导块 v1.0.0（`aimika_bootloader_v1.0.0.hex`，SNAP 首次烧录，之后可经 Type-C 串口更新应用）
+
+### aimika_bridge-firmware 仓库
+
+- GitHub：<https://github.com/HonestQiao/aimika_bridge-firmware>
+- Gitee：<https://gitee.com/honestqiao/aimika_bridge-firmware>
+- 说明：固件 v1.2.0，协议 1；含 SNAP 版 `aimika_bridge_v1.2.0.hex` 与串口版 `aimika_bridge_v1.2.0_app.hex`
+
+### aimika_bridge-sdk 仓库
+
+- GitHub：<https://github.com/HonestQiao/aimika_bridge-sdk>
+- Gitee：<https://gitee.com/honestqiao/aimika_bridge-sdk>
+- 说明：Python SDK 与命令行工具，当前版本 1.2.0（含 MCP 服务器与 Skill）
+
+### aimika_bridge-docs 仓库（本仓库）
+
+- GitHub：<https://github.com/HonestQiao/aimika_bridge-docs>
+- Gitee：<https://gitee.com/honestqiao/aimika_bridge-docs>
+- 说明：19 篇使用文档与配套示例代码，入口 `README.md`，重点看 `02-flashing.md`、`03-cli.md`、`04-sdk-quickstart.md`
+
+### 其他资料
+
+- 实践分享帖：<https://forum.eepw.com.cn/thread/402951/1>

@@ -77,13 +77,15 @@ with Aimika_bridge() as b:
     b.oled.clear().text("Hello AI米卡", 0, 24, 16).show()
 ```
 
-真板实测输出：
+真板实测输出（v1.2.0 起 `b.info` 新增 `boot` 字段）：
 
 ```
-板子信息: {'fw': '1.0.1', 'proto': 1, 'baud': 115200, 'up_ms': 179039, 'devices': [...]}
+板子信息: {'fw': '1.2.0', 'proto': 1, 'baud': 115200, 'up_ms': 179039, 'devices': [...], 'boot': 'bootloader'}
 温度: 17.80 °C, 湿度: 63.5 %RH
 已显示到 OLED
 ```
+
+`b.info['boot']` 为 `'bootloader'`（经引导块启动，主界面显示 `BL`）或 `'direct'`（直接启动）。
 
 ![图 04-01 OLED 显示「Hello AI米卡」](assets/04-01_sdk_oled.jpg)
 
