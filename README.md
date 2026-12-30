@@ -73,6 +73,12 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 - Gitee：<https://gitee.com/honestqiao/aimika_bridge-docs>
 - 说明：19 篇使用文档与配套示例代码，入口 `README.md`，重点看 `02-flashing.md`、`03-cli.md`、`04-sdk-quickstart.md`
 
+### aimika-flasher 仓库
+
+- GitHub：<https://github.com/HonestQiao/aimika-flasher>
+- Gitee：<https://gitee.com/honestqiao/aimika-flasher>
+- 说明：Electron 图形化烧录工具 v1.0.0，支持 Windows / macOS / Linux，兼容 MPLAB SNAP 与 Type-C 串口烧录
+
 ### 其他资料
 
 - 实践分享帖：<https://forum.eepw.com.cn/thread/402951/1>
