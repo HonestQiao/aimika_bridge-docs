@@ -12,7 +12,7 @@ aimika_bridge 是威芯米 AI 米卡（PIC18F27Q10 / CN2710）上的串口桥接
 | 编号 | 文档 | 内容 | 配套代码 |
 | --- | --- | --- | --- |
 | 01 | [系列导读与总览](01-overview.md) | 阅读路径、准备工作、资源索引 | — |
-| 02 | [烧录固件](02-flashing.md) | SNAP 接线与二次复位、Type-C 串口烧录（引导块 + `flash_app.py`）、主界面验证 | — |
+| 02 | [烧录固件](02-flashing.md) | SNAP 接线与二次复位、Type-C 串口烧录（引导块 + `flash_app.py`，按 AN1 进入烧录）、主界面验证 | — |
 | 03 | [命令行操作](03-cli.md) | 15 条命令、doctor 自检、JSON 输出 | — |
 | 04 | [Python SDK 快速上手](04-sdk-quickstart.md) | 导入、实例化、串口选择、模拟器、带边框温湿度牌实例 | `code/04_sdk_quickstart.py`、`code/04_weather_badge.py` |
 | 05 | [LED 控制](05-led.md) | 亮灭、亮度、闪烁 | `code/05_led.py` |

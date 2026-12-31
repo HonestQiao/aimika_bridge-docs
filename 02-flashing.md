@@ -53,7 +53,11 @@ Windows 用户：用 MPLAB IPE 图形界面，选 PIC18F27Q10、导入 hex、Pro
 python3 /路径/to/aimika-bootloader/flash_app.py --hex firmware/aimika_bridge_v1.2.0_app.hex
 ```
 
-串口烧录工具见 bootloader 仓库（固件仓库根目录也带同一份 `flash_app.py`），编译说明见固件仓库 README；整片更新约 18 秒，不接触引导块与配置字。引导块每次复位（含上电与 `RESET` 命令重启）会先在串口输出一行启动横幅 `aimika_bootloader v<版本>`，随后才进入 250 ms 同步窗口；该横幅不影响 `flash_app.py` 握手。应用区中的 `0x1000–0x15FF` 为保留扇区，引导块与烧录工具统一跳过，编译应用时不得占用该区间。烧录完成后主界面顶栏 `AIMIKA_BRIDGE` 右上角（版本号左侧）显示 `BL`，即可确认本次是经引导块启动；直接启动（未经过引导块）时不显示该标记。
+运行后按提示按一下板子上的 **AN1 复位键**即可进入烧录（不依赖应用实现 `RESET` 命令）。串口烧录工具见 bootloader 仓库（固件仓库根目录也带同一份 `flash_app.py`），编译说明见固件仓库 README；整片更新约 18 秒，不接触引导块与配置字。
+
+引导块每次复位（含上电、按 AN1 与 `RESET` 命令重启）会先在串口输出一行启动横幅 `aimika_bootloader v<版本>`，随后才进入 250 ms 同步窗口；该横幅不影响 `flash_app.py` 握手。应用区中的 `0x1000–0x15FF` 为保留扇区，引导块与烧录工具统一跳过，编译应用时不得占用该区间。烧录完成后主界面顶栏 `AIMIKA_BRIDGE` 右上角（版本号左侧）显示 `BL`，即可确认本次是经引导块启动；直接启动（未经过引导块）时不显示该标记。
+
+> 应用的 `RESET` 命令是可选能力：不实现也能按 AN1 烧录。仅当应用已明确实现该命令时，才可改用 `flash_app.py --reset --hex firmware/aimika_bridge_v1.2.0_app.hex`，由工具发送 ASCII `RESET` 触发软件复位（免按键）。
 
 注意两份应用 hex 不能混用：SNAP 必须烧 `aimika_bridge_v1.2.0.hex`（`0x0000` 起）；串口必须烧 `aimika_bridge_v1.2.0_app.hex`（`0x0800` 起）。SNAP 的批量擦除会抹掉引导块，若已启用 Type-C 烧录，请不要再用 SNAP 更新应用。
 
@@ -86,3 +90,4 @@ SNAP 经 ICSP 的 MCLR 线接管复位，烧录结束释放后芯片可能仍钳
 | 找不到 ipecmd.sh | 用环境变量 `IPE` 指向本机 MPLAB IPE 的路径 |
 | 提示 `Programmer not found. (rc=9)` | 未检测到 MPLAB SNAP：检查 USB 连接/驱动（拔插一次），脚本已自动中止，不会空跑后续步骤 |
 | 经引导块启动但顶栏没有 `BL` | 确认烧的是 `aimika_bridge_v1.2.0_app.hex`；SNAP 烧 `aimika_bridge_v1.2.0.hex` 会整片擦除并抹掉引导块，需重新烧入引导块 |
+| `flash_app.py` 提示等待 AN1 超时 | 60 秒内未检测到复位握手：确认板子已连接、SW2 拨上位 UART、引导块已烧入，重新运行并按一下 AN1；若应用实现了 `RESET` 命令，可改用 `--reset` |
